@@ -1,5 +1,5 @@
-const userModel = require("../models/user.model");
-const jwt = require("jsonwebtoken");
+import userModel from "../models/user.model.js";
+import jwt from "jsonwebtoken";
 
 // user register controller
 // POST: /api/auth/register
@@ -82,7 +82,7 @@ async function userLoginController(req, res) {
   });
 }
 
-module.exports = {
+export {
   userRegisterController,
   userLoginController,
 };
