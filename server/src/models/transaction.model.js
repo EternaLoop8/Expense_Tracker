@@ -28,13 +28,19 @@ const transactionSchema = new mongoose.Schema(
 
     category: {
       type: String,
-      enum: ["UPI", "Cash", "Card"],
+      enum: ["UPI", "Cash", "Card", "bank_transfer"],
       required: true,
     },
 
     transactionDate: {
       type: Date,
       default: Date.now,
+    },
+
+    paidFor: {
+      type: String,
+      required: true,
+      trim: true,
     },
   },
   {
