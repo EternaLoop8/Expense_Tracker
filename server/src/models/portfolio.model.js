@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const portfolioSchema = new mogoose.Schema(
+const portfolioSchema = new mongoose.Schema(
   {
     userId: {
       type: mongoose.Schema.Types.ObjectId,
