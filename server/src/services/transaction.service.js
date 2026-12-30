@@ -5,10 +5,10 @@ export const createTransaction = async (userId, data) => {
   const transaction = await Transaction.create({
     user: userId,
     title: data.title,
+    paidFor: data.paidFor,
     amount: data.amount,
     type: data.type,
     category: data.category,
-    paymentMethod: data.paymentMethod,
     transactionDate: data.transactionDate,
   });
 
