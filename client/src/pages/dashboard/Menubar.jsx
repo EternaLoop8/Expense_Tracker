@@ -18,13 +18,13 @@ const MENU_ITEMS = [
   { label: "Settings", path: "/settings", icon: Settings },
 ];
 
-const Menubar = () => {
-  const [open, setOpen] = useState(false);
+const Menubar = ({ defaultOpen = false }) => {
+  const [open, setOpen] = useState(defaultOpen);
   const menuRef = useRef(null);
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!open) return;
+    if (!open ||defaultOpen) return;
 
     const handleOutsideClick = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
@@ -36,7 +36,7 @@ const Menubar = () => {
     return () => {
       document.removeEventListener("pointerdown", handleOutsideClick);
     };
-  }, [open]);
+  }, [open, defaultOpen]);
 
   const handleSelect = (path) => {
     setOpen(false);
