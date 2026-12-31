@@ -1,64 +1,92 @@
-import { Menu, X, Home, ArrowLeftRight, PieChart, Settings, HelpCircle, LogOut } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+  Menu as MenuIcon,
+  X,
+  LayoutDashboard,
+  ArrowLeftRight,
+  Briefcase,
+  User,
+  Settings,
+} from "lucide-react";
+
+const MENU_ITEMS = [
+  { label: "Dashboard", path: "/Dashboard", icon: LayoutDashboard },
+  { label: "Transactions", path: "/transactions", icon: ArrowLeftRight },
+  { label: "Portfolio", path: "/portfolio", icon: Briefcase },
+  { label: "Profile", path: "/profile", icon: User },
+  { label: "Settings", path: "/settings", icon: Settings },
+];
 
 const Menubar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const handleClickOutside = (event) => {
+    if (!open) return;
+
+    const handleOutsideClick = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
-        setIsOpen(false);
+        setOpen(false);
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("pointerdown", handleOutsideClick);
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("pointerdown", handleOutsideClick);
     };
-  }, []);
+  }, [open]);
 
-  const menuItems = [
-    { label: "Home", icon: Home },
-    { label: "Transactions", icon: ArrowLeftRight },
-    { label: "Portfolio", icon: PieChart },
-    { label: "Settings", icon: Settings },
-    { label: "Help", icon: HelpCircle },
-    { label: "Logout", icon: LogOut, isDanger: true },
-  ];
+  const handleSelect = (path) => {
+    setOpen(false);
+    navigate(path);
+  };
 
   return (
-    <div ref={menuRef} className="relative inline-flex items-center">
-      {/* Toggle Button */}
-      <button
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        className="p-2 text-gray-700 rounded-lg hover:bg-gray-100 focus:outline-none transition-colors cursor-pointer"
-        aria-label="Toggle Menu"
+    <aside
+      ref={menuRef}
+      className={`h-dvh shrink-0 sticky top-0 flex flex-col bg-white ${
+        open ? "w-56 border-r border-black" : "w-12"
+      }`}
+    >
+      <div
+        className={`flex items-center justify-between p-2 ${
+          open ? "border-b border-neutral-200" : ""
+        }`}
       >
-        {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-      </button>
+        {open && (
+          <span className="pl-2 text-sm font-semibold text-black">Menu</span>
+        )}
+        <button
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          className="p-1.5 bg-white text-black hover:bg-neutral-100 cursor-pointer"
+          aria-label="Toggle menu"
+        >
+          {open ? (
+            <X className="w-5 h-5" />
+          ) : (
+            <MenuIcon className="w-5 h-5" />
+          )}
+        </button>
+      </div>
 
-      {/* Floating Dropdown Window */}
-      {isOpen && (
-        <ul className="absolute left-0 top-full mt-2 w-48 py-1.5 bg-white border border-gray-200 rounded-xl shadow-lg z-50">
-          {menuItems.map(({ label, icon: Icon, isDanger }) => (
+      {open && (
+        <ul className="flex flex-col gap-0.5 p-1.5 overflow-y-auto">
+          {MENU_ITEMS.map(({ label, path, icon: Icon }) => (
             <li
-              key={label}
-              onClick={() => setIsOpen(false)}
-              className={`flex items-center gap-3 px-4 py-2 text-sm cursor-pointer transition-colors ${
-                isDanger
-                  ? "text-red-600 hover:bg-red-50 border-t border-gray-100 mt-1 pt-2"
-                  : "text-gray-700 hover:bg-gray-100"
-              }`}
+              key={path}
+              onClick={() => handleSelect(path)}
+              className="flex items-center gap-2.5 px-3 py-2 text-sm font-medium text-black cursor-pointer hover:bg-black hover:text-white"
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-4 h-4 shrink-0" />
               <span>{label}</span>
             </li>
           ))}
         </ul>
       )}
-    </div>
+    </aside>
   );
 };
 
